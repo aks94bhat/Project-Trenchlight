@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Trenchlight - Sunlight Zone | SDG 14</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="1200" height="700"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <div id="stats">
+                <div class="stat-bar">
+                    <span class="label">Health:</span>
+                    <div class="bar-container">
+                        <div id="health-bar" class="bar"></div>
+                    </div>
+                    <span id="health-value">100</span>
+                </div>
+                <div class="stat-bar">
+                    <span class="label">Oxygen:</span>
+                    <div class="bar-container">
+                        <div id="oxygen-bar" class="bar oxygen"></div>
+                    </div>
+                    <span id="oxygen-value">100</span>
+                </div>
+                <div class="zone-info">Sunlight Zone (0-200m) - SDG 14: Life Below Water</div>
+            </div>
+            
+            <!-- Submarine Damage Alert -->
+            <div id="damage-alert" class="hidden">
+                <h2>⚠️ SUBMARINE DAMAGED!</h2>
+                <p id="damage-message">Ballast malfunction detected</p>
+                <p class="repair-instruction">Press keys in sequence: <span id="repair-sequence">A - S - D</span></p>
+                <div id="repair-progress"></div>
+            </div>
+            
+            <!-- Creature Info Panel -->
+            <div id="creature-info" class="hidden">
+                <h3 id="creature-name"></h3>
+                <p id="creature-description"></p>
+            </div>
+            
+            <!-- Game Over Screen -->
+            <div id="game-over" class="hidden">
+                <h1>WASHED</h1>
+                <p id="game-over-message"></p>
+                <button id="restart-btn">Restart Mission</button>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div id="instructions">
+            <h3>CONTROLS</h3>
+            <p><strong>WASD / Arrow Keys:</strong> Swim (8-directional)</p>
+            <p><strong>Space:</strong> Interact with submarine</p>
+            <p><strong>Click Creatures:</strong> View educational info</p>
+            <p><strong>Repair Sequence:</strong> Press A-S-D when damaged</p>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="player.js"></script>
+    <script src="enemy.js"></script>
+    <script src="submarine.js"></script>
+    <script src="ui.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
